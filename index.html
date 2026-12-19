@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c0d17">
+  <meta name="description" content="Planeje talentos em um RPG original, compare atributos e encontre a melhor build por programação dinâmica.">
+  <title>RunaForge · Planejador de builds</title>
+  <link rel="icon" href="sigil.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="sigil.svg" width="38" height="44" alt="">RunaForge</div>
+    <span class="byline">Planejador de builds</span>
+    <button id="guide" aria-label="Como usar"><i data-icon="book"></i><span>Como usar</span></button>
+    <button id="share" class="outline"><i data-icon="share"></i>Compartilhar</button>
+  </header>
+  <main>
+    <section class="map" aria-label="Árvore de talentos">
+      <canvas aria-hidden="true" width="1630" height="1350"></canvas>
+      <div class="toolbar">
+        <button id="undo" title="Desfazer (Ctrl+Z)" aria-label="Desfazer"><i data-icon="undo"></i></button>
+        <button id="redo" title="Refazer (Ctrl+Y)" aria-label="Refazer"><i data-icon="redo"></i></button>
+        <button id="clear"><i data-icon="reset"></i>Limpar</button>
+      </div>
+      <div class="viewport">
+        <svg id="atlas" aria-label="Constelação de runas" viewBox="-352 -352 704 704"></svg>
+      </div>
+      <div id="tooltip" hidden></div>
+      <div class="zoom">
+        <button id="plus" aria-label="Ampliar" title="Ampliar"><i data-icon="plus"></i></button>
+        <button id="fit" aria-label="Centralizar" title="Centralizar"><i data-icon="fit"></i></button>
+        <button id="minus" aria-label="Reduzir" title="Reduzir"><i data-icon="minus"></i></button>
+      </div>
+      <div class="hint">Selecione uma runa para ver seu efeito</div>
+    </section>
+    <aside>
+      <div class="heading">
+        <span class="eyebrow">Sua build</span>
+        <h1 id="title"></h1>
+      </div>
+      <section class="points">
+        <div class="line">
+          <label for="budget">Pontos usados</label>
+          <div class="stepper"><button id="less" aria-label="Diminuir limite"><i data-icon="minus"></i></button>
+            <output id="spent"></output><span>/</span><input aria-label="Limite de pontos" id="budget" type="number" min="1">
+            <button id="more" aria-label="Aumentar limite"><i data-icon="plus"></i></button>
+          </div>
+        </div>
+        <div class="meter"><div></div></div>
+      </section>
+      <section class="attributes">
+        <div class="line"><h2>Atributos</h2><span id="count"></span></div>
+        <div id="metrics"></div>
+        <button id="compare"><i data-icon="compare"></i><span>Salvar para comparar</span></button>
+      </section>
+      <section class="optimizer">
+        <label for="goal">Prioridade</label>
+        <div class="select">
+          <select id="goal">
+            <option value="balanced">Soma dos atributos</option>
+            <option value="magic">Poder arcano</option>
+            <option value="attack">Ataque</option>
+            <option value="defense">Defesa</option>
+          </select><i data-icon="down"></i>
+        </div>
+        <button id="optimize" class="primary"><i data-icon="auto"></i>Otimizar build</button>
+        <div id="pins"></div>
+      </section>
+      <a class="source" target="_blank" rel="noopener" href="https://github.com/ArthurFred-DEV/runaforge">Código no GitHub ↗</a>
+    </aside>
+  </main>
+  <dialog id="info" aria-labelledby="rune-title"></dialog>
+  <dialog id="help" aria-labelledby="help-title">
+    <form method="dialog"><button aria-label="Fechar"><i data-icon="close"></i></button></form>
+    <h2 id="help-title">Como usar</h2>
+    <p><b>Monte sua build.</b> Selecione uma runa para ver o bônus e ativar o caminho até ela. Remover uma runa também remove as que dependem dela. Você pode desfazer cada mudança.</p>
+    <p><b>Defina o limite.</b> Ajuste o número à direita da barra. Se quiser usar menos pontos do que já gastou, remova runas ou limpe a árvore primeiro.</p>
+    <p><b>Otimize.</b> Com a prioridade padrão, cada ponto de atributo vale 1. Ao escolher um atributo, cada ponto dele vale 5. O planejador encontra a maior pontuação dentro do limite e preserva as runas fixadas.</p>
+    <p><b>Compare e compartilhe.</b> Salve uma referência para acompanhar as diferenças nos atributos. O link contém sua seleção atual e as runas fixadas. A referência só dura até fechar ou recarregar a página.</p>
+    <p>Amplie o mapa com + e arraste para navegar. Use Tab e Enter para abrir uma runa pelo teclado.</p>
+  </dialog>
+  <dialog id="copy" aria-label="Compartilhar build">
+    <form method="dialog"><button aria-label="Fechar"><i data-icon="close"></i></button></form>
+    <label for="url">Copie o endereço da build</label><input id="url" readonly>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
