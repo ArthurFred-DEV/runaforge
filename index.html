@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0c0d17">
+  <meta name="theme-color" content="#09151c">
   <meta name="description" content="Planeje talentos em um RPG original, compare atributos e encontre a melhor build por programação dinâmica.">
   <title>RunaForge · Planejador de builds</title>
   <link rel="icon" href="sigil.svg">
@@ -12,7 +12,7 @@
 <body>
   <header>
     <div class="brand"><img src="sigil.svg" width="38" height="44" alt="">RunaForge</div>
-    <span class="byline">Planejador de builds</span>
+    <span class="byline">Planejador de talentos</span>
     <button id="guide" aria-label="Como usar"><i data-icon="book"></i><span>Como usar</span></button>
     <button id="share" class="outline"><i data-icon="share"></i>Compartilhar</button>
   </header>
@@ -33,12 +33,18 @@
         <button id="fit" aria-label="Centralizar" title="Centralizar"><i data-icon="fit"></i></button>
         <button id="minus" aria-label="Reduzir" title="Reduzir"><i data-icon="minus"></i></button>
       </div>
-      <div class="hint">Selecione uma runa para ver seu efeito</div>
+      <div class="legend" aria-label="Custo por runa">
+        <span><i class="circle"></i>1 ponto</span>
+        <span><i class="diamond"></i>2 pontos</span>
+        <span><i class="crown"></i>3 pontos</span>
+      </div>
     </section>
     <aside>
       <div class="heading">
-        <span class="eyebrow">Sua build</span>
-        <h1 id="title"></h1>
+        <div id="crest" aria-hidden="true"></div>
+        <div><span class="eyebrow">Sua build</span>
+          <h1 id="title"></h1>
+        </div>
       </div>
       <section class="points">
         <div class="line">
@@ -65,8 +71,8 @@
             <option value="defense">Defesa</option>
           </select><i data-icon="down"></i>
         </div>
-        <button id="optimize" class="primary"><i data-icon="auto"></i>Otimizar build</button>
-        <div id="pins"></div>
+        <button id="optimize" class="primary"><i data-icon="forge"></i>Otimizar build</button>
+        <div class="pinned"><i data-icon="pin"></i><span id="pins"></span></div>
       </section>
       <a class="source" target="_blank" rel="noopener" href="https://github.com/ArthurFred-DEV/runaforge">Código no GitHub ↗</a>
     </aside>
@@ -76,6 +82,7 @@
     <form method="dialog"><button aria-label="Fechar"><i data-icon="close"></i></button></form>
     <h2 id="help-title">Como usar</h2>
     <p><b>Monte sua build.</b> Selecione uma runa para ver o bônus e ativar o caminho até ela. Remover uma runa também remove as que dependem dela. Você pode desfazer cada mudança.</p>
+    <p><b>Leia o mapa.</b> Runas redondas custam 1 ponto, losangos custam 2 e as coroas de seis pontas custam 3. As gemas acesas mostram os talentos ativos.</p>
     <p><b>Defina o limite.</b> Ajuste o número à direita da barra. Se quiser usar menos pontos do que já gastou, remova runas ou limpe a árvore primeiro.</p>
     <p><b>Otimize.</b> Com a prioridade padrão, cada ponto de atributo vale 1. Ao escolher um atributo, cada ponto dele vale 5. O planejador encontra a maior pontuação dentro do limite e preserva as runas fixadas.</p>
     <p><b>Compare e compartilhe.</b> Salve uma referência para acompanhar as diferenças nos atributos. O link contém sua seleção atual e as runas fixadas. A referência só dura até fechar ou recarregar a página.</p>

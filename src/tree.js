@@ -18,19 +18,19 @@ const sector = [
 
 export const schools = [
   {
-    label: 'Arcano', stat: 'Poder arcano', color: '#bc97ff', symbol: 'star',
+    label: 'Arcano', stat: 'Poder arcano', color: '#82dcff', symbol: 'star',
     names: ['Centelha','Luz velada','Feitiço','Véu da noite','Oráculo','Foco','Ruptura',
       'Lua de prata','Visão etérea','Supernova','Singularidade','Presciência','Eclipse'],
     icons: 'star moon gem eye spark sun bolt moon eye star spiral sun gem',
   },
   {
-    label: 'Fúria', stat: 'Ataque', color: '#ff956a', symbol: 'sword',
+    label: 'Fúria', stat: 'Ataque', color: '#ff9e72', symbol: 'sword',
     names: ['Faísca','Brasa','Ímpeto','Clarão','Chama','Aço vivo','Duelo',
       'Chuva de fogo','Fornalha','Cataclismo','Fênix','Guardião solar','Espada do alvorecer'],
     icons: 'sword flame bolt sun sword axe target bolt flame sun wing axe sword',
   },
   {
-    label: 'Égide', stat: 'Defesa', color: '#56decc', symbol: 'shield',
+    label: 'Égide', stat: 'Defesa', color: '#aeeb9c', symbol: 'shield',
     names: ['Orvalho','Trégua','Bastião','Casca de ferro','Raiz','Névoa','Reflexo',
       'Retaliação','Pedra antiga','Fortaleza','Árvore da vida','Regeneração','Espelho glacial'],
     icons: 'shield leaf tower shield leaf drop gem axe tower shield leaf drop gem',

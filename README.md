@@ -17,6 +17,18 @@ Como investir 24 pontos em uma árvore de 39 talentos quando as runas mais poder
 
 Ao ativar uma runa, o planejador compra apenas os pré-requisitos que faltam. Quando você retira uma runa, os talentos que dependem dela também saem. Ações manuais podem remover uma runa fixada. Use Ctrl+Z para desfazer e Ctrl+Y para refazer.
 
+## Como ler o astrolábio
+
+As três escolas ocupam setores do mapa. Arcano aumenta o poder arcano, Fúria favorece o ataque e Égide reforça a defesa. Uma gema acesa indica uma runa ativa. O formato mostra o custo de cada talento, mesmo sem distinguir as cores.
+
+| Símbolo | Custo |
+| --- | --- |
+| Círculo | 1 ponto |
+| Losango | 2 pontos |
+| Coroa de seis pontas | 3 pontos |
+
+Passe o ponteiro sobre uma runa ou navegue com Tab para destacar o caminho até ela. Clique, toque ou pressione Enter para ver o custo de ativar o caminho inteiro. Os botões de zoom ampliam o mapa e, em seguida, você pode arrastá-lo.
+
 ## Como o otimizador funciona
 
 A árvore tem uma raiz gratuita e três escolas. Cada nó tem um custo de 1 a 3 e um vetor de bônus. A pontuação é a soma dos atributos, com peso 5 para o atributo priorizado e peso 1 para os demais. Na prioridade padrão, todos os pesos valem 1.
@@ -54,7 +66,8 @@ Não há pacotes de execução para instalar. O link codifica limite, prioridade
 | [tree.js](src/tree.js) | Catálogo de talentos e coordenadas polares das três escolas |
 | [planner.js](src/planner.js) | Caminhos, poda, pontuação e otimização |
 | [state.js](src/state.js) | Edição e validação de builds compartilhadas |
-| [atlas.js](src/atlas.js) | Mapa SVG, geometria e estrelas em Canvas |
+| [atlas.js](src/atlas.js) | Astrolábio em SVG, bússola e gemas das três escolas |
+| [landscape.js](src/landscape.js) | Ilustração original em Canvas com montanhas, observatório e floresta |
 | [app.js](src/app.js) | Interação por mouse, toque e teclado |
 
 As fontes [Cinzel](fonts/Cinzel-LICENSE.txt) e [Manrope](fonts/Manrope-LICENSE.txt) são distribuídas sob a SIL Open Font License 1.1.
